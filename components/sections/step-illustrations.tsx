@@ -1,75 +1,160 @@
 /*
- * Line illustrations for the How we work steps. Drawn with currentColor so
- * they follow the text tokens. Decorative, so hidden from assistive tech.
+ * Small product style panels for the How we work steps. They are drawn with
+ * the site tokens only, and are decorative: the step text carries the meaning,
+ * so each panel is hidden from assistive tech.
  */
 
-const common = {
-  viewBox: "0 0 240 140",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.25,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-  focusable: false,
-  className: "h-full w-full",
-};
+import { cn } from "@/lib/utils";
 
-/** Survey: a floor plan with two existing cameras and their fields of view. */
+function Panel({
+  title,
+  meta,
+  children,
+}: {
+  title: string;
+  meta?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col text-[11px] leading-none select-none">
+      <div className="flex items-center justify-between border-b px-3 py-2.5">
+        <span className="font-mono tracking-[0.12em] text-muted-foreground uppercase">{title}</span>
+        {meta}
+      </div>
+      <div className="flex-1 p-3">{children}</div>
+    </div>
+  );
+}
+
+function Dot({ tone = "accent" }: { tone?: "accent" | "muted" }) {
+  return (
+    <span
+      className={cn(
+        "inline-block size-1.5 rounded-full",
+        tone === "accent" ? "bg-accent" : "bg-muted-foreground/50",
+      )}
+    />
+  );
+}
+
+/** Survey: the existing cameras on site, each checked for what it can see. */
 export function SurveyIllustration() {
+  const cameras = [
+    { id: "CAM 01", place: "Parts store", status: "Usable", ok: true },
+    { id: "CAM 02", place: "Service bay", status: "Usable", ok: true },
+    { id: "CAM 03", place: "Entrance", status: "Re-aim", ok: false },
+    { id: "CAM 04", place: "Yard", status: "Low light", ok: false },
+  ];
+
   return (
-    <svg {...common}>
-      <rect x="20" y="16" width="200" height="108" rx="2" opacity="0.5" />
-      <path d="M20 70h70M130 16v50M130 96v28" opacity="0.5" />
-      <path d="M28 24l46 28M28 24l18 46" strokeDasharray="3 4" opacity="0.6" />
-      <rect x="22" y="18" width="10" height="7" rx="1" />
-      <path d="M212 24l-40 22M212 24l-14 44" strokeDasharray="3 4" opacity="0.6" />
-      <rect x="208" y="18" width="10" height="7" rx="1" />
-      <circle cx="160" cy="92" r="14" />
-      <path d="M170 102l12 12" />
-      <path d="M152 92h16M160 84v16" opacity="0.6" />
-    </svg>
+    <Panel title="Site survey" meta={<span className="text-muted-foreground">4 cameras</span>}>
+      <ul className="flex h-full flex-col justify-between">
+        {cameras.map((camera) => (
+          <li key={camera.id} className="flex items-center gap-3">
+            <span className="w-12 shrink-0 font-mono text-muted-foreground">{camera.id}</span>
+            <span className="flex-1 truncate text-foreground">{camera.place}</span>
+            <span
+              className={cn(
+                "flex items-center gap-1.5 rounded-sm border px-1.5 py-1",
+                camera.ok ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              <Dot tone={camera.ok ? "accent" : "muted"} />
+              {camera.status}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 
-/** Pilot: one camera, one marked zone, one month of days. */
+/** Pilot: one camera, one marked zone, a month of days being tracked. */
 export function PilotIllustration() {
+  const days = 30;
+  const today = 12;
+
   return (
-    <svg {...common}>
-      <rect x="24" y="30" width="30" height="16" rx="2" />
-      <path d="M54 38h8M30 46l-4 10" />
-      <path d="M62 34l58 30M62 42l26 54" strokeDasharray="3 4" opacity="0.6" />
-      <rect x="86" y="68" width="34" height="26" rx="1" />
-      <path d="M86 68l6-6M120 68l6-6" opacity="0.5" />
-      <g opacity="0.5">
-        {Array.from({ length: 30 }).map((_, index) => {
-          const col = index % 6;
-          const row = Math.floor(index / 6);
-          return (
-            <rect key={index} x={150 + col * 12} y={30 + row * 16} width="7" height="7" rx="1" />
-          );
-        })}
-      </g>
-      <rect x="150" y="94" width="7" height="7" rx="1" fill="currentColor" stroke="none" />
-    </svg>
+    <Panel
+      title="Pilot · CAM 01"
+      meta={
+        <span className="flex items-center gap-1.5 text-foreground">
+          <Dot />
+          Live
+        </span>
+      }
+    >
+      <div className="flex h-full flex-col gap-3">
+        <div className="relative flex-1 overflow-hidden rounded-sm border bg-muted">
+          <div className="hero-grid absolute inset-0 [mask-image:none] opacity-60" />
+          <div className="absolute top-[22%] left-[10%] h-[60%] w-[52%] border border-dashed border-border-strong">
+            <span className="absolute right-1.5 bottom-1 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+              Zone
+            </span>
+          </div>
+          <div className="absolute top-[30%] left-[18%] h-[44%] w-[13%] border border-accent">
+            <span className="absolute -top-px left-[-1px] -translate-y-full bg-accent px-1 py-0.5 font-mono text-[9px] text-accent-foreground">
+              Person
+            </span>
+          </div>
+        </div>
+        <div>
+          <div className="flex gap-[3px]">
+            {Array.from({ length: days }).map((_, index) => (
+              <span
+                key={index}
+                className={cn(
+                  "h-2 flex-1 rounded-[1px]",
+                  index < today ? "bg-muted-foreground/60" : "bg-muted",
+                  index === today - 1 && "bg-accent",
+                )}
+              />
+            ))}
+          </div>
+          <div className="mt-2 flex justify-between text-muted-foreground">
+            <span>Day {today}</span>
+            <span>Day {days}</span>
+          </div>
+        </div>
+      </div>
+    </Panel>
   );
 }
 
-/** Deploy: several cameras wired to one on site edge unit. */
+/** Deploy: every camera on one on site unit that keeps working offline. */
 export function DeployIllustration() {
+  const cameras = ["Parts store", "Service bay", "Entrance", "Yard"];
+
   return (
-    <svg {...common}>
-      {[24, 62, 100].map((y) => (
-        <g key={y}>
-          <rect x="24" y={y} width="26" height="14" rx="2" />
-          <path d={`M50 ${y + 7}h40l30 ${63 - y}`} opacity="0.5" />
-        </g>
-      ))}
-      <rect x="120" y="54" width="44" height="32" rx="2" />
-      <path d="M128 64h28M128 72h18" opacity="0.6" />
-      <path d="M164 70h22" opacity="0.5" />
-      <rect x="186" y="50" width="26" height="42" rx="4" />
-      <path d="M195 84h8" />
-    </svg>
+    <Panel
+      title="Edge unit"
+      meta={
+        <span className="flex items-center gap-1.5 text-foreground">
+          <Dot />
+          Running
+        </span>
+      }
+    >
+      <div className="flex h-full flex-col justify-between">
+        <div className="grid grid-cols-2 gap-2">
+          {cameras.map((place) => (
+            <div key={place} className="flex items-center gap-2 rounded-sm border px-2 py-2">
+              <Dot />
+              <span className="truncate text-foreground">{place}</span>
+            </div>
+          ))}
+        </div>
+        <div className="space-y-2 border-t pt-3">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Internet</span>
+            <span className="text-foreground">Down, recording locally</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Power</span>
+            <span className="text-foreground">On backup</span>
+          </div>
+        </div>
+      </div>
+    </Panel>
   );
 }
