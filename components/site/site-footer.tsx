@@ -5,9 +5,8 @@ import { site } from "@/lib/site";
 
 import { Wordmark } from "./wordmark";
 
-export async function SiteFooter() {
-  "use cache";
-  // Cached, so the year is fixed when the site is built and updates on each deploy.
+export function SiteFooter() {
+  // The site is a static export, so the year is fixed at build time and updates on each deploy.
   const year = new Date().getFullYear();
 
   return (

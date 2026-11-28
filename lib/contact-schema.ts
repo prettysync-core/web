@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Shared by the contact form (client) and the contact API route (server). */
+/** Validates the contact form before it is sent to Formspree. */
 export const contactSchema = z.object({
   name: z
     .string()

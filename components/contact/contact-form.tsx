@@ -35,11 +35,18 @@ export function ContactForm() {
 
   const onSubmit = async (values: ContactInput) => {
     setStatus("idle");
+    // A filled honeypot means a bot. Act as if it worked and send nothing.
+    if (values.website) {
+      reset();
+      setStatus("success");
+      return;
+    }
     try {
-      const response = await fetch("/api/contact", {
+      const { website: _gotcha, ...fields } = values;
+      const response = await fetch(site.formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...fields, _gotcha, _replyto: fields.email }),
       });
       if (!response.ok) throw new Error(`Request failed with ${response.status}`);
       reset();

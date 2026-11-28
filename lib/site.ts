@@ -8,6 +8,8 @@ export const site = {
     "Prettysync builds real time computer vision on the cameras you already have. It runs on site, in Colombo and beyond, and keeps working when the internet or the power drops.",
   email: "hello@prettysync.com", // TODO: confirm the public contact address
   location: "Colombo, Sri Lanka",
+  // TODO: create a form at formspree.io and paste its endpoint here.
+  formEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
   nav: [
     { label: "Services", href: "/#services" },
     { label: "How we work", href: "/#how-we-work" },
