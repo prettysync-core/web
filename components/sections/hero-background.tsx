@@ -18,9 +18,6 @@ export function HeroBackground() {
         {frames.map((frame) => (
           <div key={frame.label} className={`hero-frame absolute ${frame.className}`}>
             <span className="hero-frame-corners absolute inset-0" />
-            <span className="absolute -top-5 left-0 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-              {frame.label}
-            </span>
           </div>
         ))}
       </div>
