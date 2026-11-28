@@ -1,5 +1,4 @@
 import { ContactCta } from "@/components/sections/contact-cta";
-import { Credibility } from "@/components/sections/credibility";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowWeWork } from "@/components/sections/how-we-work";
@@ -13,7 +12,6 @@ export default function Home() {
     <main id="main" tabIndex={-1} className="outline-none">
       <JsonLd />
       <Hero />
-      <Credibility />
       <Services />
       <HowWeWork />
       <Pilot />
