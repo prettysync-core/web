@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/metadata";
+
 import { LegalPage } from "@/components/site/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms",
   description: "Terms of use for the Prettysync website.",
-};
+  path: "/terms",
+});
 
 // TODO: replace with reviewed terms of use before launch.
 export default function TermsPage() {

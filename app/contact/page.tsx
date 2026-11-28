@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/metadata";
+
 import { ContactForm } from "@/components/contact/contact-form";
 import { Eyebrow, Section } from "@/components/primitives";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Tell Prettysync what is going wrong on site. We reply within two working days.",
-};
+  path: "/contact",
+});
 
 const nextSteps = [
   "We read your message and reply within two working days.",
@@ -17,7 +20,7 @@ const nextSteps = [
 
 export default function ContactPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <Section divider={false} className="pt-16 md:pt-24">
         <div className="grid gap-14 md:grid-cols-[1fr_1.3fr] md:gap-20">
           <div>

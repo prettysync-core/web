@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/metadata";
+
 import { LegalPage } from "@/components/site/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: "How Prettysync handles personal information.",
-};
+  path: "/privacy",
+});
 
 // TODO: replace with a reviewed privacy policy before launch.
 export default function PrivacyPage() {

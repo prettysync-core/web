@@ -9,7 +9,7 @@ type LegalPageProps = {
 /** Shared layout for the Privacy and Terms pages. */
 export function LegalPage({ title, updated, children }: LegalPageProps) {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <Section divider={false} className="pt-16 md:pt-24">
         <Eyebrow>Legal</Eyebrow>
         <h1 className="mt-6 text-4xl font-medium sm:text-5xl">{title}</h1>

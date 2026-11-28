@@ -89,6 +89,7 @@ export function ContactForm() {
           type="text"
           autoComplete="name"
           className={cn(inputClass, "h-11")}
+          aria-required="true"
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={errors.name ? "name-error" : undefined}
           {...register("name")}
@@ -114,6 +115,7 @@ export function ContactForm() {
           inputMode="email"
           autoComplete="email"
           className={cn(inputClass, "h-11")}
+          aria-required="true"
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
@@ -126,6 +128,7 @@ export function ContactForm() {
           rows={6}
           className={cn(inputClass, "min-h-40 resize-y py-3")}
           placeholder="What is going wrong on site, and how many cameras do you have?"
+          aria-required="true"
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
