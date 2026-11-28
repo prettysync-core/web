@@ -2,26 +2,32 @@ import { Reveal, Section, SectionHeading } from "@/components/primitives";
 
 import Image from "next/image";
 
+// Imported rather than referenced by URL, so Next adds the GitHub Pages
+// base path (/web) to them. A plain "/how-we-work/..." string would 404 there.
+import deployImage from "@/public/how-we-work/deploy.jpg";
+import pilotImage from "@/public/how-we-work/pilot.jpg";
+import surveyImage from "@/public/how-we-work/survey.jpg";
+
 const steps = [
   {
     number: "01",
     title: "Survey",
     body: "We visit the site, look at the cameras and the workflow, and measure what is actually going wrong.",
-    image: "/how-we-work/survey.jpg",
+    image: surveyImage,
     alt: "A technician checking an existing CCTV camera in a workshop",
   },
   {
     number: "02",
     title: "Pilot",
     body: "One camera, one problem, one month. You see real numbers before you commit.",
-    image: "/how-we-work/pilot.jpg",
+    image: pilotImage,
     alt: "A camera view of a parts store with a person marked by a detection box",
   },
   {
     number: "03",
     title: "Deploy",
     body: "We install, train your team and stay responsible for the false alarm rate.",
-    image: "/how-we-work/deploy.jpg",
+    image: deployImage,
     alt: "A compact edge computer installed in a rack on site",
   },
 ];
@@ -47,6 +53,7 @@ export function HowWeWork() {
                 src={image}
                 alt={alt}
                 fill
+                placeholder="blur"
                 sizes="(min-width: 768px) 340px, 100vw"
                 className="object-cover"
               />
