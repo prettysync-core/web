@@ -6,9 +6,13 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={cn("text-[17px] font-semibold tracking-[-0.02em] text-foreground", className)}
+      aria-label="Prettysync home"
+      className={cn(
+        "text-[22px] leading-none font-semibold tracking-[-0.03em] text-foreground md:text-[26px]",
+        className,
+      )}
     >
-      Prettysync
+      <span className="text-accent">Pretty</span>sync
     </Link>
   );
 }
