@@ -13,9 +13,10 @@ export const contentType = "image/png";
  * Social preview image. ImageResponse cannot read CSS custom properties, so
  * the token values are repeated here as literal colours.
  */
-const background = "#121212";
-const foreground = "#f2f1ec";
-const muted = "#adadad";
+const background = "#0a0a0b";
+const foreground = "#f4f3f1";
+const muted = "#8e8e93";
+const accent = "#ff4d8d";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -34,9 +35,12 @@ export default function OpengraphImage() {
       <div style={{ fontSize: 34, fontWeight: 600, letterSpacing: "-0.02em" }}>{site.name}</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: "-0.03em", maxWidth: 900 }}>
-          Real time AI on the cameras you already have.
+          We build the software your business is missing.
         </div>
-        <div style={{ fontSize: 30, color: muted }}>{site.location}</div>
+        <div style={{ display: "flex", gap: 16, fontSize: 30, color: muted }}>
+          <span>Book a free process audit.</span>
+          <span style={{ color: accent }}>{site.location}</span>
+        </div>
       </div>
     </div>,
     size,

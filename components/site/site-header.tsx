@@ -59,8 +59,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" size="sm">
-            Talk to us
+          <ButtonLink href={site.auditHref} size="sm">
+            Book a free audit
           </ButtonLink>
           <button
             type="button"
@@ -100,8 +100,8 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <ButtonLink href="/contact" className="mt-6 w-full" onClick={() => setOpen(false)}>
-            Talk to us
+          <ButtonLink href={site.auditHref} className="mt-6 w-full" onClick={() => setOpen(false)}>
+            Book a free process audit
           </ButtonLink>
         </Container>
       </div>

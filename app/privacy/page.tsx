@@ -14,21 +14,22 @@ export const metadata: Metadata = pageMetadata({
 // TODO: replace with a reviewed privacy policy before launch.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="28 November 2026">
+    <LegalPage title="Privacy" updated="6 December 2026">
       <h2>Who we are</h2>
       <p>
-        {site.name} is a computer vision company based in {site.location}. This page explains what
-        personal information we collect through this website and what we do with it.
+        {site.name} is a software company based in {site.location}. This page explains what personal
+        information we collect through this website and what we do with it.
       </p>
       <h2>What we collect</h2>
       <p>
-        When you use the contact form we receive your name, company, email address and message. We
-        use them only to reply to you.
+        When you book an audit we receive your name, business name, phone number, the type of
+        business, and anything else you choose to tell us, such as your email address or town. We
+        use them only to arrange the audit and reply to you.
       </p>
-      <h2>Camera footage at client sites</h2>
+      <h2>Data at client sites</h2>
       <p>
-        Footage processed for clients is covered by the agreement with each client. This website
-        does not collect any camera footage.
+        Business data and camera footage handled for clients are covered by the agreement with each
+        client. This website does not collect either.
       </p>
       <h2>Cookies</h2>
       <p>This website does not use advertising or tracking cookies.</p>

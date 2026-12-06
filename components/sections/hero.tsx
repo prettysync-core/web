@@ -1,57 +1,34 @@
-import { Fragment } from "react";
-
-import { Container } from "@/components/primitives";
+import { Container, ContactActions, ProofStrip } from "@/components/primitives";
 import { ButtonLink } from "@/components/ui/button";
-
-import { HeroBackground } from "./hero-background";
-import { HeroPrompt } from "./hero-prompt";
-
-const headline = "Real time AI on the cameras you already have.";
+import { site } from "@/lib/site";
 
 export function Hero() {
-  const words = headline.split(" ");
-
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative isolate pt-20 pb-24 md:pt-36 md:pb-[140px]"
-    >
-      <HeroBackground />
+    <section aria-labelledby="hero-heading" className="pt-16 md:pt-32">
       <Container>
-        <h1
-          id="hero-heading"
-          className="max-w-[15ch] text-[2.5rem] leading-[1.08] font-medium sm:text-6xl md:text-7xl lg:text-[5.25rem]"
-        >
-          <span className="sr-only">{headline}</span>
-          {words.map((word, index) => (
-            <Fragment key={index}>
-              <span
-                aria-hidden="true"
-                className="hero-word inline-block overflow-hidden pb-[0.08em] align-top"
-                style={{ "--word-delay": `${index * 70}ms` } as React.CSSProperties}
-              >
-                <span>{word}</span>
-              </span>{" "}
-            </Fragment>
-          ))}
-        </h1>
-        <div className="animate-rise [--rise-delay:500ms]">
-          <p className="mt-6 max-w-[52ch] text-lg text-muted-foreground md:mt-8 md:text-xl">
-            We turn existing CCTV into live alerts and records. It runs on site, and it keeps
-            working when the internet or the power drops.
+        <div className="max-w-[56rem] animate-rise">
+          <h1
+            id="hero-heading"
+            className="text-[2.5rem] leading-[1.05] font-medium sm:text-6xl md:text-7xl"
+          >
+            We build the software your business is missing.
+          </h1>
+        </div>
+        <div className="animate-rise [--rise-delay:100ms]">
+          <p className="mt-6 max-w-[56ch] text-lg text-muted-foreground md:mt-8 md:text-xl">
+            Systems, websites, voice assistants and camera monitoring for businesses in Sri Lanka.
+            We start by finding the problem on your floor, not in a brochure.
           </p>
         </div>
-        <div className="animate-rise [--rise-delay:600ms]">
-          <HeroPrompt />
-        </div>
-        <div className="animate-rise [--rise-delay:700ms]">
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact">Talk to us</ButtonLink>
-            <ButtonLink href="/#how-we-work" variant="secondary">
-              See how it works
-            </ButtonLink>
+        <div className="animate-rise [--rise-delay:160ms]">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={site.auditHref}>Book a free process audit</ButtonLink>
+            <ContactActions call={false} />
           </div>
         </div>
+      </Container>
+      <Container className="mt-16 md:mt-24">
+        <ProofStrip />
       </Container>
     </section>
   );

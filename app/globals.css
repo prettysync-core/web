@@ -10,21 +10,21 @@
   color-scheme: dark;
 
   /* Core tokens */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.955 0.004 90);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.74 0 0);
-  --border: oklch(1 0 0 / 0.1);
-  --accent: oklch(0.82 0.1 200);
+  --background: #0a0a0b;
+  --foreground: #f4f3f1;
+  --muted: #16161a;
+  --muted-foreground: #8e8e93;
+  --border: #232329;
+  --accent: #ff4d8d;
 
   /* Derived tokens */
-  --border-strong: oklch(1 0 0 / 0.18);
-  --accent-foreground: oklch(0.145 0 0);
+  --border-strong: #34343c;
+  --accent-foreground: #0a0a0b;
   --ring: var(--accent);
   --radius: 0.375rem;
 
   /* Layout tokens */
-  --container-max: 1100px;
+  --container-max: 1160px;
   --nav-height: 4rem;
 
   /* shadcn/ui compatibility, mapped onto the tokens above */
@@ -196,68 +196,4 @@ html.lenis body {
   --tw-prose-quotes: var(--foreground);
   --tw-prose-quote-borders: var(--border-strong);
   --tw-prose-code: var(--foreground);
-}
-
-/* Hero background: hairline grid, faded towards the edges. */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, black 20%, transparent 75%);
-}
-
-/* Detection frame: four corner brackets drawn with borders. */
-.hero-frame-corners {
-  --c: var(--border-strong);
-  background:
-    linear-gradient(var(--c), var(--c)) top left / 12px 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / 12px 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / 12px 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / 1px 12px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / 12px 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / 1px 12px no-repeat;
-}
-
-@keyframes frame-drift {
-  0%,
-  100% {
-    transform: translate(0, 0);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate(18px, -10px);
-    opacity: 0.9;
-  }
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Headline words rise into place one after another. */
-@keyframes word-rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-frame {
-    animation: frame-drift 12s ease-in-out infinite;
-  }
-
-  .hero-word > span {
-    display: inline-block;
-    animation: word-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--word-delay, 0ms);
-  }
 }

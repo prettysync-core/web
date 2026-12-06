@@ -1,38 +1,41 @@
 import type { Metadata } from "next";
 
-import { pageMetadata } from "@/lib/metadata";
-
 import { ContactForm } from "@/components/contact/contact-form";
-import { Eyebrow, Section } from "@/components/primitives";
+import { ContactActions, Eyebrow, Section } from "@/components/primitives";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
-  description: "Tell Prettysync what is going wrong on site. We reply within two working days.",
+  title: "Book a free process audit",
+  description:
+    "We spend half a day at your business, map how work moves, and give you a one page report of where you lose time and money. Free, whether or not you hire us.",
   path: "/contact",
 });
 
-const nextSteps = [
-  "We read your message and reply within two working days.",
-  "If it looks like a fit, we arrange a site survey.",
-  "After the survey you get a clear proposal for a one month pilot.",
+const audit = [
+  "We call you to fix a day that suits you.",
+  "We spend half a day on your floor and watch one job from start to finish.",
+  "Within a few days you get a one page report of where you are losing time and money.",
+  "If one problem is worth fixing, we quote one module at a fixed price. If not, the report is yours to keep.",
 ];
 
 export default function ContactPage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <Section divider={false} className="pt-16 md:pt-24">
-        <div className="grid gap-14 md:grid-cols-[1fr_1.3fr] md:gap-20">
-          <div>
-            <Eyebrow>Contact</Eyebrow>
-            <h1 className="mt-6 text-4xl font-medium sm:text-5xl md:text-6xl">Talk to us</h1>
-            <p className="mt-6 max-w-[40ch] text-lg text-muted-foreground">
-              Tell us about the site, the cameras and the problem. Plain language is fine.
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+          <div className="animate-rise">
+            <Eyebrow>Free, no obligation</Eyebrow>
+            <h1 className="mt-6 text-4xl font-medium sm:text-5xl md:text-6xl">
+              Book a free process audit
+            </h1>
+            <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground">
+              Half a day at your place, a one page report, and no sales pitch.
             </p>
 
-            <h2 className="mt-12 text-sm font-medium">What happens next</h2>
-            <ol className="mt-4 space-y-3 text-muted-foreground">
-              {nextSteps.map((step, index) => (
+            <h2 className="mt-12 text-sm font-medium">What happens</h2>
+            <ol className="mt-4 space-y-4 text-muted-foreground">
+              {audit.map((step, index) => (
                 <li key={step} className="flex gap-4">
                   <span className="font-mono text-sm leading-[1.65]">0{index + 1}</span>
                   <span>{step}</span>
@@ -40,7 +43,11 @@ export default function ContactPage() {
               ))}
             </ol>
 
-            <dl className="mt-12 space-y-4 border-t pt-8 text-sm">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ContactActions />
+            </div>
+
+            <dl className="mt-10 space-y-4 border-t pt-8 text-sm">
               <div>
                 <dt className="text-muted-foreground">Email</dt>
                 <dd className="mt-1">
@@ -50,13 +57,15 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-muted-foreground">Office</dt>
+                <dt className="text-muted-foreground">Based in</dt>
                 <dd className="mt-1">{site.location}</dd>
               </div>
             </dl>
           </div>
 
-          <ContactForm />
+          <div className="animate-rise [--rise-delay:100ms]">
+            <ContactForm />
+          </div>
         </div>
       </Section>
     </main>

@@ -1,21 +1,25 @@
-import { ContactCta } from "@/components/sections/contact-cta";
-import { Faq } from "@/components/sections/faq";
+import { CtaBlock } from "@/components/primitives";
 import { Hero } from "@/components/sections/hero";
-import { HowWeWork } from "@/components/sections/how-we-work";
-import { Services } from "@/components/sections/services";
-import { Technology } from "@/components/sections/technology";
+import { Industries } from "@/components/sections/industries";
+import { PricingTeaser } from "@/components/sections/pricing-teaser";
+import { Problems } from "@/components/sections/problems";
+import { ServicesGrid } from "@/components/sections/services-grid";
+import { Steps } from "@/components/sections/steps";
+import { Work } from "@/components/sections/work";
 import { JsonLd } from "@/components/site/json-ld";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <JsonLd />
       <Hero />
-      <Services />
-      <HowWeWork />
-      <Technology />
-      <Faq />
-      <ContactCta />
+      <Problems />
+      <ServicesGrid />
+      <Industries />
+      <Work />
+      <Steps />
+      <PricingTeaser />
+      <CtaBlock />
     </main>
   );
 }

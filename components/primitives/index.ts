@@ -1,5 +1,11 @@
 export { Container } from "./container";
+export { ContactActions } from "./contact-actions";
+export { CtaBlock } from "./cta-block";
 export { Eyebrow } from "./eyebrow";
+export { PageHeader } from "./page-header";
+export { ProofStrip } from "./proof-strip";
 export { Reveal } from "./reveal";
 export { Section } from "./section";
 export { SectionHeading } from "./section-heading";
+export { ServiceCard } from "./service-card";
+export { ServiceIcon } from "./service-icon";
