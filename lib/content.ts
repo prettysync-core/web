@@ -72,31 +72,6 @@ export const services: Service[] = [
       "Modern, lightweight builds with no page builder bloat. You get the login, the domain and the hosting in your own name.",
   },
   {
-    slug: "voice-and-chat-assistants",
-    headline: "Answer every customer, even when nobody picks up",
-    subtitle: "Voice and chat assistants",
-    summary:
-      "A voice agent that answers your phone and takes the booking, plus WhatsApp and web chat in English, Sinhala and Tamil.",
-    icon: "phone",
-    featured: true,
-    intro:
-      "When the phone rings and everyone is busy, that booking goes to someone else. We build voice agents that answer the call, take the booking and confirm it on WhatsApp. This is the work we do every day.",
-    includes: [
-      "Phone answering agents that take bookings and answer common questions",
-      "WhatsApp and website chat assistants",
-      "English, Sinhala and Tamil",
-      "Booking confirmations and reminders on WhatsApp",
-      "Hand over to a person whenever the caller needs one",
-    ],
-    fitFor: [
-      "Calls are missed while staff are busy",
-      "The same questions are answered all day",
-      "Customers message after hours and wait until morning",
-    ],
-    howWeBuild:
-      "Real time voice agents built on LiveKit, the same stack we work on in production every day. Every conversation is logged so you can review it.",
-  },
-  {
     slug: "ai-automation",
     headline: "Software that does the repetitive work",
     subtitle: "AI agents and automation",
@@ -143,6 +118,30 @@ export const services: Service[] = [
     ],
     howWeBuild:
       "Runs on site on a small computer next to your recorder, so it keeps working when the internet or the power drops. Uses your existing cameras wherever they can see clearly.",
+  },
+  {
+    slug: "voice-and-chat-assistants",
+    headline: "Answer every customer, even when nobody picks up",
+    subtitle: "Voice and chat assistants",
+    summary:
+      "A voice agent that answers your phone and takes the booking, plus WhatsApp and web chat in English, Sinhala and Tamil.",
+    icon: "phone",
+    intro:
+      "When the phone rings and everyone is busy, that booking goes to someone else. We build voice agents that answer the call, take the booking and confirm it on WhatsApp.",
+    includes: [
+      "Phone answering agents that take bookings and answer common questions",
+      "WhatsApp and website chat assistants",
+      "English, Sinhala and Tamil",
+      "Booking confirmations and reminders on WhatsApp",
+      "Hand over to a person whenever the caller needs one",
+    ],
+    fitFor: [
+      "Calls are missed while staff are busy",
+      "The same questions are answered all day",
+      "Customers message after hours and wait until morning",
+    ],
+    howWeBuild:
+      "Real time voice agents built on LiveKit, an open source stack built for live conversations. Every conversation is logged so you can review it.",
   },
   {
     slug: "private-ai",
@@ -261,16 +260,16 @@ export const work: { title: string; label: DemoLabel; body: string; service: str
     service: "custom-business-software",
   },
   {
-    title: "Voice booking agent",
-    label: "Demo build",
-    body: "Answers the workshop phone, takes the booking, and confirms it on WhatsApp. Built on LiveKit real time voice.",
-    service: "voice-and-chat-assistants",
-  },
-  {
     title: "Number plate recognition at the gate",
     label: "Demo build",
     body: "Reads the plate as a car arrives and puts its full service history on screen before the customer has parked.",
     service: "computer-vision",
+  },
+  {
+    title: "Voice booking agent",
+    label: "Demo build",
+    body: "Answers the workshop phone, takes the booking, and confirms it on WhatsApp. Built on LiveKit real time voice.",
+    service: "voice-and-chat-assistants",
   },
 ];
 

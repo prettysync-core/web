@@ -8,7 +8,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prettysync.com",
   title: "Prettysync, software for the work your business still does by hand",
   description:
-    "Prettysync builds the software a business is missing: internal systems, websites, voice and chat assistants, automation and camera based monitoring. Colombo based. We start with a free half day on your floor.",
+    "Prettysync engineers the solution to your business problem: internal systems, websites, automation, camera based monitoring and voice and chat assistants. Colombo based. We start with a free half day on your floor.",
   email: "hello@prettysync.com", // TODO: confirm the public contact address
   city: "Colombo",
   country: "Sri Lanka",

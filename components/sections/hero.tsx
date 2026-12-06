@@ -11,13 +11,13 @@ export function Hero() {
             id="hero-heading"
             className="text-[2.5rem] leading-[1.05] font-medium sm:text-6xl md:text-7xl"
           >
-            We build the software your business is missing.
+            We engineer the solution to your problem.
           </h1>
         </div>
         <div className="animate-rise [--rise-delay:100ms]">
           <p className="mt-6 max-w-[56ch] text-lg text-muted-foreground md:mt-8 md:text-xl">
-            Systems, websites, voice assistants and camera monitoring for businesses in Sri Lanka.
-            We start by finding the problem on your floor, not in a brochure.
+            Tell us what is slowing your business down. We come to your floor, find the cause and
+            build the software that fixes it, for businesses across Sri Lanka.
           </p>
         </div>
         <div className="animate-rise [--rise-delay:160ms]">

@@ -2,8 +2,9 @@ import Link from "next/link";
 
 import { Reveal, Section, SectionHeading, ServiceCard } from "@/components/primitives";
 import { services } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-/** The seven lines in the brief's order, on a hairline grid. */
+/** Seven service lines on a hairline grid, no single line ahead of the others. */
 export function ServicesGrid({ heading = true }: { heading?: boolean }) {
   return (
     <Section id="services" aria-labelledby={heading ? "services-heading" : undefined}>
@@ -21,19 +22,18 @@ export function ServicesGrid({ heading = true }: { heading?: boolean }) {
           </Reveal>
         </div>
       ) : null}
-      <ul className="mt-14 grid gap-px border bg-border sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+      <ul
+        className={cn(
+          "grid gap-px border bg-border sm:grid-cols-2 lg:grid-cols-3",
+          heading && "mt-14 md:mt-20",
+        )}
+      >
         {services.map((service, index) => (
           <Reveal
             as="li"
             key={service.slug}
             delay={(index % 3) * 0.06}
-            className={
-              service.featured
-                ? "sm:col-span-2 lg:col-span-1 lg:row-span-2"
-                : index === services.length - 1
-                  ? "sm:col-span-2"
-                  : undefined
-            }
+            className={index === services.length - 1 ? "sm:col-span-2 lg:col-span-3" : undefined}
           >
             <ServiceCard service={service} />
           </Reveal>

@@ -41,9 +41,10 @@ export default function AboutPage() {
               grow it once it has paid for itself.
             </p>
             <p>
-              We are engineering led. We build real time voice agents on LiveKit, train and fine
-              tune our own models, and deploy on site, including places with poor connectivity and
-              unreliable power.
+              We are engineering led. We start from the problem and then pick the tool, whether that
+              is a custom system, a website, automation, cameras or a voice assistant. We train and
+              fine tune our own models, and deploy on site, including places with poor connectivity
+              and unreliable power.
             </p>
           </Reveal>
         </div>

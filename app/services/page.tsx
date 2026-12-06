@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Business software, websites, voice and chat assistants, automation, camera systems, private AI and monthly support, built in Colombo.",
+    "Business software, websites, automation, camera systems, voice and chat assistants, private AI and monthly support, built in Colombo.",
   path: "/services",
 });
 

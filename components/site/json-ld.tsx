@@ -30,7 +30,7 @@ export function JsonLd() {
         "@id": `${site.url}/#localbusiness`,
         name: site.name,
         url: site.url,
-        image: `${site.url}/opengraph-image`,
+        image: `${site.url}/opengraph-image.png`,
         email: site.email,
         ...(site.phone ? { telephone: site.phone } : {}),
         description: site.description,
