@@ -198,14 +198,6 @@ export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
 
-/** Proof we can state as fact. Keep this list true. */
-export const proof = [
-  "Alibaba AI Buildathon 2026 winner",
-  "Pilot deployment running",
-  "LiveKit voice agents in production",
-  "Colombo based",
-];
-
 /** What we see in local businesses, written as observations. */
 export const problems = [
   {

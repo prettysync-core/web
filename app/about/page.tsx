@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   CtaBlock,
   PageHeader,
-  ProofStrip,
   Reveal,
   Section,
   SectionHeading,
@@ -27,10 +26,6 @@ export default function AboutPage() {
         title="Three engineers in Colombo."
         intro="We build the software a business is missing. We start by going to the floor and finding the problem, not by selling a product from a brochure."
       />
-
-      <Section aria-label="Facts" className="py-0 md:py-0" divider={false}>
-        <ProofStrip />
-      </Section>
 
       <Section aria-labelledby="about-why">
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">

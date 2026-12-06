@@ -1,10 +1,10 @@
-import { Container, ContactActions, ProofStrip } from "@/components/primitives";
+import { Container, ContactActions } from "@/components/primitives";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="pt-16 md:pt-32">
+    <section aria-labelledby="hero-heading" className="pt-16 pb-20 md:pt-32 md:pb-32">
       <Container>
         <div className="max-w-[56rem] animate-rise">
           <h1
@@ -26,9 +26,6 @@ export function Hero() {
             <ContactActions call={false} />
           </div>
         </div>
-      </Container>
-      <Container className="mt-16 md:mt-24">
-        <ProofStrip />
       </Container>
     </section>
   );
