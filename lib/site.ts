@@ -4,8 +4,8 @@
  */
 export const site = {
   name: "Prettysync",
-  // TODO: confirm the production domain. Override with NEXT_PUBLIC_SITE_URL.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prettysync.com",
+  // Production domain. The deploy workflow also sets NEXT_PUBLIC_SITE_URL.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://prettysync.cv",
   title: "Prettysync, software for the work your business still does by hand",
   description:
     "Prettysync engineers the solution to your business problem: internal systems, websites, automation, camera based monitoring and voice and chat assistants. Colombo based. We start with a free half day on your floor.",

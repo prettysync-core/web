@@ -34,6 +34,7 @@ jobs:
         env:
           # "/web" on prettysync-core.github.io, empty on a custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: https://prettysync.cv
 
       - uses: actions/upload-pages-artifact@v3
         with:
