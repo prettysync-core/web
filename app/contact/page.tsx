@@ -63,9 +63,11 @@ export default function ContactPage() {
             </dl>
           </div>
 
-          <div className="animate-rise [--rise-delay:100ms]">
-            <ContactForm />
-          </div>
+          {site.formEndpoint ? (
+            <div className="animate-rise [--rise-delay:100ms]">
+              <ContactForm />
+            </div>
+          ) : null}
         </div>
       </Section>
     </main>
