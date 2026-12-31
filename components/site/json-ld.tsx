@@ -1,4 +1,4 @@
-import { services } from "@/lib/content";
+import { useCases } from "@/lib/content";
 import { site } from "@/lib/site";
 
 /** Organization, LocalBusiness and Service structured data for search engines. */
@@ -38,16 +38,24 @@ export function JsonLd() {
         areaServed: { "@type": "Country", name: site.country },
         parentOrganization: { "@id": organizationId },
       },
-      ...services.map((service) => ({
+      {
         "@type": "Service",
-        "@id": `${site.url}/services/${service.slug}#service`,
-        name: service.subtitle,
-        alternateName: service.headline,
-        description: service.summary,
-        url: `${site.url}/services/${service.slug}`,
+        "@id": `${site.url}/#computer-vision`,
+        name: "Computer vision on existing cameras",
+        description:
+          "Purpose trained computer vision models deployed on an edge device at the customer's site, using the cameras already installed. Inference runs on the premises.",
+        url: site.url,
         provider: { "@id": organizationId },
         areaServed: { "@type": "Country", name: site.country },
-      })),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Detection use cases",
+          itemListElement: useCases.map((useCase) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: useCase.title },
+          })),
+        },
+      },
     ],
   };
 

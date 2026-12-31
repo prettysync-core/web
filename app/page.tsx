@@ -1,11 +1,11 @@
 import { CtaBlock } from "@/components/primitives";
+import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
-import { Industries } from "@/components/sections/industries";
-import { PricingTeaser } from "@/components/sections/pricing-teaser";
+import { HowItWorks } from "@/components/sections/how-it-works";
+import { Pilot } from "@/components/sections/pilot";
 import { Problems } from "@/components/sections/problems";
-import { ServicesGrid } from "@/components/sections/services-grid";
-import { Steps } from "@/components/sections/steps";
-import { Work } from "@/components/sections/work";
+import { UseCases } from "@/components/sections/use-cases";
+import { WhyOnSite } from "@/components/sections/why-on-site";
 import { JsonLd } from "@/components/site/json-ld";
 
 export default function HomePage() {
@@ -14,11 +14,11 @@ export default function HomePage() {
       <JsonLd />
       <Hero />
       <Problems />
-      <ServicesGrid />
-      <Industries />
-      <Work />
-      <Steps />
-      <PricingTeaser />
+      <HowItWorks />
+      <UseCases />
+      <WhyOnSite />
+      <Pilot />
+      <Faq />
       <CtaBlock />
     </main>
   );

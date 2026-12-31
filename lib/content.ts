@@ -2,361 +2,193 @@
  * Site copy that more than one page uses. Rules for anything added here:
  * plain language, outcome first, technology second, no invented proof, and
  * no em or en dashes.
+ *
+ * The site sells one thing: purpose trained computer vision running on the
+ * cameras a business already owns. Everything else we build lives on
+ * /capabilities and is reached from the footer only.
  */
 
-export type ServiceIcon =
-  "clipboard" | "globe" | "phone" | "workflow" | "scan" | "cpu" | "lifebuoy";
-
-export type Service = {
-  slug: string;
-  headline: string;
-  subtitle: string;
-  summary: string;
-  icon: ServiceIcon;
-  /** Shown as the larger card on the homepage. */
-  featured?: boolean;
-  intro: string;
-  includes: string[];
-  fitFor: string[];
-  howWeBuild: string;
-};
-
-/** The seven service lines, in the order the brief sets. Do not reorder. */
-export const services: Service[] = [
-  {
-    slug: "custom-business-software",
-    headline: "Run your business on a system, not on paper",
-    subtitle: "Custom business software",
-    summary:
-      "Job cards, stock, billing and customer records in one place your team can actually use.",
-    icon: "clipboard",
-    intro:
-      "Most small businesses run on notebooks, spreadsheets and one person's memory. We replace the part that loses you the most money first, then grow it one piece at a time.",
-    includes: [
-      "Job cards and work orders",
-      "Stock and inventory with reorder alerts",
-      "Billing, invoicing and credit tracking",
-      "Customer records and service history",
-      "Owner dashboards: what came in, what went out, who did what",
-    ],
-    fitFor: [
-      "Work is written on paper and sometimes lost",
-      "Nobody can say what is in the store right now",
-      "Month end reports are built by hand",
-    ],
-    howWeBuild:
-      "Web based, works on the phones and tablets you already have, and keeps working on a poor connection. Your data stays yours, and you can export it at any time.",
-  },
-  {
-    slug: "websites",
-    headline: "A website that brings you customers",
-    subtitle: "Websites and online stores",
-    summary:
-      "A fast site people find on Google, with booking, a catalogue and payments where you need them.",
-    icon: "globe",
-    intro:
-      "A website should bring in work, not just exist. We build fast, simple sites that show up in local search and make it easy for a customer to book, buy or call.",
-    includes: [
-      "Business websites that load quickly on a mid range phone",
-      "Online booking and enquiry forms",
-      "Product catalogues and online stores",
-      "Card and local payment options",
-      "Google Business profile and local search setup",
-    ],
-    fitFor: [
-      "Customers cannot find you when they search",
-      "Bookings only come in by phone",
-      "You sell products but only in person",
-    ],
-    howWeBuild:
-      "Modern, lightweight builds with no page builder bloat. You get the login, the domain and the hosting in your own name.",
-  },
-  {
-    slug: "ai-automation",
-    headline: "Software that does the repetitive work",
-    subtitle: "AI agents and automation",
-    summary:
-      "Quotations, follow ups, reports, data entry and document handling, done without someone typing it all again.",
-    icon: "workflow",
-    intro:
-      "If someone in your business copies the same information from one place to another every day, software can do it. We build agents that handle the routine work and pass the exceptions to a person.",
-    includes: [
-      "Quotations prepared in minutes",
-      "Follow ups sent on time, every time",
-      "Weekly and monthly reports built automatically",
-      "Data entry from invoices, forms and documents",
-      "Connections between the tools you already use",
-    ],
-    fitFor: [
-      "Quotes take an hour and customers leave",
-      "Follow ups depend on someone remembering",
-      "Reports eat a day every month",
-    ],
-    howWeBuild:
-      "Agents that work inside clear limits, with a person approving anything that matters. Everything they do is logged and can be checked.",
-  },
-  {
-    slug: "computer-vision",
-    headline: "Cameras that see what people miss",
-    subtitle: "Computer vision",
-    summary:
-      "Safety gear checks, quality inspection, number plate recognition, counting and access control on the cameras you already have.",
-    icon: "scan",
-    intro:
-      "Most businesses already have cameras that only get watched after something has gone wrong. We turn them into systems that notice things as they happen and tell the right person.",
-    includes: [
-      "Workplace safety and PPE monitoring",
-      "Quality inspection on a production line",
-      "Number plate recognition at the gate",
-      "Counting people, vehicles and goods",
-      "Access control and after hours alerts",
-    ],
-    fitFor: [
-      "Safety rules are hard to check on a busy floor",
-      "Defects are found by the customer, not by you",
-      "You need to know who came in and when",
-    ],
-    howWeBuild:
-      "Runs on site on a small computer next to your recorder, so it keeps working when the internet or the power drops. Uses your existing cameras wherever they can see clearly.",
-  },
-  {
-    slug: "voice-and-chat-assistants",
-    headline: "Answer every customer, even when nobody picks up",
-    subtitle: "Voice and chat assistants",
-    summary:
-      "A voice agent that answers your phone and takes the booking, plus WhatsApp and web chat in English, Sinhala and Tamil.",
-    icon: "phone",
-    intro:
-      "When the phone rings and everyone is busy, that booking goes to someone else. We build voice agents that answer the call, take the booking and confirm it on WhatsApp.",
-    includes: [
-      "Phone answering agents that take bookings and answer common questions",
-      "WhatsApp and website chat assistants",
-      "English, Sinhala and Tamil",
-      "Booking confirmations and reminders on WhatsApp",
-      "Hand over to a person whenever the caller needs one",
-    ],
-    fitFor: [
-      "Calls are missed while staff are busy",
-      "The same questions are answered all day",
-      "Customers message after hours and wait until morning",
-    ],
-    howWeBuild:
-      "Real time voice agents built on LiveKit, an open source stack built for live conversations. Every conversation is logged so you can review it.",
-  },
-  {
-    slug: "private-ai",
-    headline: "AI that runs on your own hardware",
-    subtitle: "Private and offline AI",
-    summary:
-      "We fine tune and train our own models on your data and run them on your premises, for data that cannot leave the building.",
-    icon: "cpu",
-    intro:
-      "Some data cannot go to someone else's server: patient records, bank documents, factory process data. And some sites have no reliable internet. For both, we train and fine tune models ourselves and deploy them on your hardware.",
-    includes: [
-      "Small language model fine tuning on your own documents and data",
-      "Custom model training for vision and language tasks",
-      "On premise and on device deployment",
-      "Offline operation for sites with poor connectivity",
-      "Evaluation against your own examples before anything goes live",
-    ],
-    fitFor: [
-      "Banks, hospitals, insurers and factories with sensitive data",
-      "Sites with no reliable internet connection",
-      "Teams that need predictable costs instead of per call API bills",
-    ],
-    howWeBuild:
-      "We train and fine tune our own models rather than only calling a third party API. Open models, sized to run on modest hardware, with the trained model delivered to you.",
-  },
-  {
-    slug: "support",
-    headline: "We keep it running",
-    subtitle: "Monthly support and improvement",
-    summary:
-      "Hosting, backups, fixes, small changes and one improvement every month, for a fixed monthly fee.",
-    icon: "lifebuoy",
-    intro:
-      "Software that nobody looks after slowly stops working. Every project we build can come with a monthly plan, so you are never left with a system nobody can fix.",
-    includes: [
-      "Hosting and monitoring",
-      "Daily backups",
-      "Fixes when something breaks",
-      "Small changes as your business changes",
-      "One improvement every month",
-    ],
-    fitFor: [
-      "You were let down by a developer who disappeared",
-      "You want one number to call when something is wrong",
-      "You want the system to get better, not just keep running",
-    ],
-    howWeBuild:
-      "A fixed monthly fee, a named person who knows your system, and a short note each month of what we fixed and what we improved.",
-  },
-];
-
-export function getService(slug: string) {
-  return services.find((service) => service.slug === slug);
-}
-
-/** What we see in local businesses, written as observations. */
+/** What cameras do today in most businesses. Observations, not sales copy. */
 export const problems = [
   {
-    title: "Work is tracked on paper.",
-    body: "Job cards go missing, and then the bill gets argued over.",
+    title: "Cameras record. They do not prevent.",
+    body: "Footage is reviewed after a loss, which is the one moment it can no longer help.",
   },
   {
-    title: "Missed calls were bookings.",
-    body: "The phone rings while everyone is busy, and the customer calls someone else.",
+    title: "Nobody is watching the screens.",
+    body: "One person cannot watch sixteen feeds for eight hours, and nobody expects them to.",
   },
   {
-    title: "Nobody can count the stock.",
-    body: "A job waits for a part nobody knew had run out.",
+    title: "Most footage is never watched at all.",
+    body: "It is overwritten within a few weeks, having been seen by no one.",
   },
   {
-    title: "Reports are built by hand.",
-    body: "Someone loses a day every month adding up what the system should already know.",
+    title: "By the time you look, you are counting the cost.",
+    body: "You learn what happened. You do not learn it in time to stop it.",
   },
 ];
 
-export type Industry = {
-  slug: string;
-  name: string;
-  summary: string;
-  href: string;
+export type HowStep = {
+  number: string;
+  title: string;
+  body: string;
+  /** Step 02 is the one that sets us apart, so it gets more room on the page. */
+  emphasis?: boolean;
 };
 
-export const industries: Industry[] = [
+export const howItWorks: HowStep[] = [
   {
-    slug: "automobile-workshops",
-    name: "Automobile service workshops",
-    summary:
-      "Digital job cards, service history by number plate, reminders that bring cars back, and a voice agent that takes bookings while everyone is under a car.",
-    href: "/industries/automobile-workshops",
+    number: "01",
+    title: "Define",
+    body: "We sit with the operator and define the failure precisely enough to measure it. A camera cannot detect a vague problem, so this is where most of the thinking happens.",
   },
   {
-    slug: "manufacturing",
-    name: "Light manufacturing",
-    summary: "Production tracking, quality inspection on camera, and safety monitoring.",
-    href: "/industries/manufacturing",
+    number: "02",
+    title: "Data",
+    body: "We establish whether a dataset can teach a model this task, combining public data with footage from the site. If it cannot, we say so and decline the use case.",
+    emphasis: true,
   },
   {
-    slug: "retail-and-wholesale",
-    name: "Retail and wholesale",
-    summary: "Stock you can count, credit you can track, and customers who come back.",
-    href: "/industries/retail-and-wholesale",
+    number: "03",
+    title: "Train",
+    body: "We train and validate a model for that single job and measure its false positive rate on real footage from the site, not on a benchmark.",
+  },
+  {
+    number: "04",
+    title: "Deploy",
+    body: "The model runs on an edge device wired into the existing cameras. Alerts reach a phone in seconds.",
   },
 ];
 
-export type DemoLabel = "Demo build" | "Pilot in progress";
+export type UseCaseStatus = "Pilot in progress" | "Demo build" | "In development";
+
+export type UseCase = {
+  title: string;
+  status: UseCaseStatus;
+  body: string;
+  icon: "package" | "scan-line" | "hard-hat" | "door-closed";
+};
 
 /**
- * Work we can show. A demo is never a delivered client project, and the label
- * must say so. TODO: add a screen recording or still frame to each.
+ * What we can detect. The status label is not decoration: a planned detector
+ * is never presented as an available one.
  */
-export const work: { title: string; label: DemoLabel; body: string; service: string }[] = [
+export const useCases: UseCase[] = [
   {
-    title: "Service workshop system",
-    label: "Pilot in progress",
-    body: "A deployment running with an automobile service workshop. We are building it one module at a time, starting with the problem that costs the workshop most.",
-    service: "custom-business-software",
+    title: "Unrecorded parts movement",
+    status: "Pilot in progress",
+    body: "A part leaves the store without a job card against it. The camera over the counter sees the movement and flags the ones with no matching record. This is our first deployment, running now in an automobile service workshop.",
+    icon: "package",
   },
   {
     title: "Number plate recognition at the gate",
-    label: "Demo build",
-    body: "Reads the plate as a car arrives and puts its full service history on screen before the customer has parked.",
-    service: "computer-vision",
+    status: "Demo build",
+    body: "Reads the plate as a vehicle arrives and puts its full history on screen before the driver has parked. Works on the gate camera already in place.",
+    icon: "scan-line",
   },
   {
-    title: "Voice booking agent",
-    label: "Demo build",
-    body: "Answers the workshop phone, takes the booking, and confirms it on WhatsApp. Built on LiveKit real time voice.",
-    service: "voice-and-chat-assistants",
+    title: "Safety gear on the floor",
+    status: "In development",
+    body: "Detects a person working without the gear the site requires, in the areas where it is required. Built to be checked against a site's own rules rather than a generic standard.",
+    icon: "hard-hat",
+  },
+  {
+    title: "Restricted and after hours areas",
+    status: "In development",
+    body: "Flags a person in a zone they should not be in, or in any zone outside working hours. Useful where a door log exists but tells you nothing about who actually went through.",
+    icon: "door-closed",
   },
 ];
 
-/** How an engagement runs. Short on the homepage, expanded on /process. */
-export const steps = [
+export type Faq = { question: string; answer: string };
+
+export const faqs: Faq[] = [
   {
-    title: "We come and look",
-    body: "A free half day on your floor. We map how work actually moves and hand you a one page report of where you are losing time and money.",
-    detail: [
-      "We watch one job from start to finish and ask the people doing it.",
-      "You get a one page report within a few days, whether or not you hire us.",
-      "No laptop, no slide deck, no sales pitch.",
-    ],
+    question: "Do we need to buy new cameras?",
+    answer:
+      "Usually not. We work with what is already installed, over RTSP or ONVIF, which covers most mixed brand and older systems. The question is never the brand, it is whether a camera can actually see the thing we need to detect. We check that during the site visit and tell you plainly if one needs moving or replacing.",
   },
   {
-    title: "We build the smallest useful piece first",
-    body: "One module, one fixed price, solving the problem that costs you most. You see it working before you spend more.",
-    detail: [
-      "We agree one problem, one module, one price and one date.",
-      "You see progress every week, on your own phone.",
-      "When it works, you decide what comes next. Nothing is bundled.",
-    ],
+    question: "What happens when the internet goes down?",
+    answer:
+      "Nothing stops. The model runs on a device at your site, not in a data centre, so detection continues through a dropped connection and through a power cut if the device is on your existing backup. Alerts queue and arrive when the connection returns.",
   },
   {
-    title: "We keep it running",
-    body: "Hosting, backups, fixes and one improvement every month, so the system keeps getting better.",
-    detail: [
-      "A fixed monthly fee and one person who knows your system.",
-      "A short note each month of what we fixed and improved.",
-      "Your data and your accounts stay in your name.",
-    ],
+    question: "Where is our footage stored?",
+    answer:
+      "Where it is stored today. Video is processed on the device at your premises and is not uploaded to us or to any cloud service. What leaves the site is an alert: a short message, and a still frame only if you ask for one.",
+  },
+  {
+    question: "How long does a pilot take?",
+    answer:
+      "The site visit is half a day. After that it depends almost entirely on whether usable footage of the failure already exists. If it does, a first working detector takes a few weeks. If the event is rare and has to be recorded first, it takes longer, and we will tell you that before you commit to anything.",
+  },
+  {
+    question: "What does it cost to start?",
+    answer:
+      "The site visit and the written assessment that follows it cost nothing, whether or not you go ahead. We price a pilot only after we have seen your cameras and confirmed the problem can be taught to a model. Quoting before that would be guessing.",
+  },
+  {
+    question: "Do you work outside Sri Lanka?",
+    answer:
+      "We are based in Colombo and our first deployments are here, because this work needs people on site during setup. We will talk to anyone within reach of a visit. Say where you are and we will tell you honestly whether we can support you properly.",
   },
 ];
 
-export type PricingBand = {
-  name: string;
-  /** Starting figure as shown, for example "LKR 150,000". Null until confirmed. */
-  from: string | null;
-  unit?: string;
-  timeline: string;
+/** The first deployment. Anonymised, in progress, and no invented results. */
+export const pilot = {
+  eyebrow: "Pilot in focus",
+  title: "Parts leaving a workshop store with no record",
+  sector: "Automobile service workshop, Western Province",
+  problem:
+    "Parts were being taken from the store during a job and not written against the job card. Nobody was stealing. The record simply did not survive a busy afternoon, so the workshop was buying stock it had already used and billing for less than it had fitted.",
+  approach:
+    "One camera over the parts counter. A model trained to recognise a part leaving the counter, checked against the job cards open at that moment. Anything with no matching record goes to the owner's phone the same day, while people still remember the job.",
+  measuring:
+    "Two numbers. How many unrecorded movements are caught, and how many flagged movements turn out to be fine. The second number is the one that decides whether a system like this is worth keeping, because a detector that cries wolf gets switched off within a week.",
+  status:
+    "This deployment is in progress. We are not publishing results until there are enough of them to mean anything.",
+};
+
+export type Capability = {
+  title: string;
   body: string;
-  includes: string[];
 };
 
 /**
- * Three bands. TODO: confirm the starting figures and timelines. While a
- * figure is null the card says the price is confirmed after the audit.
+ * The rest of what we build. These are real services and they still pay the
+ * bills, but they do not compete for attention on the homepage. This page is
+ * linked from the footer and nowhere else.
  */
-export const pricing: PricingBand[] = [
+export const capabilities: Capability[] = [
   {
-    name: "First module",
-    from: null,
-    timeline: "2 to 4 weeks",
-    body: "One problem solved properly. The usual place to start.",
-    includes: [
-      "One module, for example service reminders or a booking agent",
-      "Set up on your phones and computers",
-      "Training for your team",
-    ],
+    title: "Custom business software",
+    body: "Job cards, stock, billing and customer records in one place a team can actually use. We replace the part that loses the most money first, then grow it one piece at a time. Web based, works on the phones already in the building, and keeps working on a poor connection.",
   },
   {
-    name: "Business system",
-    from: null,
-    timeline: "6 to 12 weeks",
-    body: "Several modules working together once the first one has proved itself.",
-    includes: [
-      "Job cards, stock, billing and customer records",
-      "Owner dashboard",
-      "Data moved over from your current records",
-    ],
+    title: "Voice and chat assistants",
+    body: "Real time voice agents that answer the phone, take a booking and confirm it on WhatsApp, in English, Sinhala or Tamil. Built on LiveKit. Every conversation is logged so it can be reviewed, and the caller can reach a person whenever they want one.",
   },
   {
-    name: "Support plan",
-    from: null,
-    unit: "per month",
-    timeline: "Monthly, cancel any time",
-    body: "Hosting, backups, fixes and one improvement every month.",
-    includes: [
-      "Hosting, monitoring and daily backups",
-      "Fixes and small changes",
-      "One improvement every month",
-    ],
+    title: "AI agents and automation",
+    body: "Quotations, follow ups, reports and data entry handled without someone retyping the same information every day. The agents work inside clear limits, a person approves anything that matters, and everything they do is logged.",
+  },
+  {
+    title: "Private and offline AI",
+    body: "Model training and fine tuning on your own data, deployed on your own hardware, for records that cannot leave the building and for sites with no reliable connection. We train task specific models rather than only calling a third party API.",
+  },
+  {
+    title: "Websites and online stores",
+    body: "Fast, simple sites that show up in local search and make it easy to book, buy or call. No page builder bloat. The domain, the hosting and the logins stay in your name.",
+  },
+  {
+    title: "Support and improvement",
+    body: "Hosting, backups, fixes and small changes for a fixed monthly fee, with one named person who knows your system. Software nobody looks after slowly stops working.",
   },
 ];
 
 /**
- * The founders, for the About page. Leave empty until names, roles and photos
- * are confirmed: the page hides the team row while this is empty.
+ * The founders, for a future About section. Leave empty until names, roles and
+ * photos are confirmed.
  */
 export const team: { name: string; role: string; photo?: string }[] = [];

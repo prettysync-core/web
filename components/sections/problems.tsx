@@ -6,20 +6,20 @@ export function Problems() {
     <Section aria-labelledby="problems-heading">
       <SectionHeading
         id="problems-heading"
-        eyebrow="What we see"
-        title="The same few problems, in almost every business we visit."
+        eyebrow="The problem"
+        title="Recording is not the same as knowing."
       />
-      <ul className="mt-14 grid border-t sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+      <ul className="mt-14 border-t md:mt-20">
         {problems.map((problem, index) => (
           <Reveal
             as="li"
             key={problem.title}
-            delay={index * 0.06}
-            className="border-b py-8 sm:px-6 sm:odd:border-r sm:odd:pl-0 lg:border-r lg:border-b-0 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0 lg:[&:not(:first-child)]:pl-6"
+            delay={index * 0.05}
+            className="grid gap-2 border-b py-7 md:grid-cols-[6rem_1fr_1fr] md:items-baseline md:gap-8 md:py-9"
           >
             <p className="font-mono text-sm text-muted-foreground">0{index + 1}</p>
-            <h3 className="mt-4 text-xl font-medium">{problem.title}</h3>
-            <p className="mt-3 text-muted-foreground">{problem.body}</p>
+            <h3 className="text-xl font-medium md:text-2xl">{problem.title}</h3>
+            <p className="text-muted-foreground">{problem.body}</p>
           </Reveal>
         ))}
       </ul>
