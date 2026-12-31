@@ -197,3 +197,30 @@ html.lenis body {
   --tw-prose-quote-borders: var(--border-strong);
   --tw-prose-code: var(--foreground);
 }
+
+/* Radix accordion open and close, used by the FAQ. */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@utility animate-accordion-down {
+  animation: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility animate-accordion-up {
+  animation: accordion-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}

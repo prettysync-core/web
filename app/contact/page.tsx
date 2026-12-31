@@ -6,17 +6,17 @@ import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Book a free process audit",
+  title: "Book a site visit",
   description:
-    "We spend half a day at your business, map how work moves, and give you a one page report of where you lose time and money. Free, whether or not you hire us.",
+    "We spend half a day at your site, look at the cameras you already have, and tell you in writing whether a model can be taught to catch the problem. Free, whether or not you hire us.",
   path: "/contact",
 });
 
-const audit = [
+const visit = [
   "We call you to fix a day that suits you.",
-  "We spend half a day on your floor and watch one job from start to finish.",
-  "Within a few days you get a one page report of where you are losing time and money.",
-  "If one problem is worth fixing, we quote one module at a fixed price. If not, the report is yours to keep.",
+  "We spend half a day on site, look at the cameras you already have, and define the problem precisely enough to measure it.",
+  "Within a few days you get a written assessment saying whether a dataset can teach a model this task.",
+  "If it can, we quote a pilot at a fixed price. If it cannot, we say so plainly and the assessment is yours to keep.",
 ];
 
 export default function ContactPage() {
@@ -27,15 +27,15 @@ export default function ContactPage() {
           <div className="animate-rise">
             <Eyebrow>Free, no obligation</Eyebrow>
             <h1 className="mt-6 text-4xl font-medium sm:text-5xl md:text-6xl">
-              Book a free process audit
+              Book a site visit
             </h1>
             <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground">
-              Half a day at your place, a one page report, and no sales pitch.
+              Half a day at your site, a written assessment, and no sales pitch.
             </p>
 
             <h2 className="mt-12 text-sm font-medium">What happens</h2>
             <ol className="mt-4 space-y-4 text-muted-foreground">
-              {audit.map((step, index) => (
+              {visit.map((step, index) => (
                 <li key={step} className="flex gap-4">
                   <span className="font-mono text-sm leading-[1.65]">0{index + 1}</span>
                   <span>{step}</span>

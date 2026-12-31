@@ -30,9 +30,9 @@ export function MobileActionBar() {
           </a>
         ) : null}
         {!whatsappHref && !phoneHref ? (
-          <Link href={site.auditHref} className={itemClass}>
+          <Link href={site.ctaHref} className={itemClass}>
             <CalendarCheck aria-hidden="true" strokeWidth={1.5} className="size-5 text-accent" />
-            Book a free audit
+            Book a site visit
           </Link>
         ) : null}
       </div>

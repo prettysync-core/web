@@ -6,5 +6,4 @@ export { PageHeader } from "./page-header";
 export { Reveal } from "./reveal";
 export { Section } from "./section";
 export { SectionHeading } from "./section-heading";
-export { ServiceCard } from "./service-card";
-export { ServiceIcon } from "./service-icon";
+export { StepIllustration } from "./step-illustration";
