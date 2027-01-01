@@ -9,7 +9,7 @@ export const site = {
   title: "Prettysync, computer vision on the cameras you already own",
   description:
     "Prettysync trains computer vision models for one costly problem at a time and runs them on an edge device at your site. Your footage never leaves the premises. Colombo based.",
-  email: "pramudithaheshan8@gmail.com",
+  email: "heshan@prettysync.cv",
   city: "Colombo",
   country: "Sri Lanka",
   location: "Colombo, Sri Lanka",
