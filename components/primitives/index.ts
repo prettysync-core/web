@@ -3,6 +3,7 @@ export { ContactActions } from "./contact-actions";
 export { CtaBlock } from "./cta-block";
 export { Eyebrow } from "./eyebrow";
 export { PageHeader } from "./page-header";
+export { Photo } from "./photo";
 export { Reveal } from "./reveal";
 export { Section } from "./section";
 export { SectionHeading } from "./section-heading";

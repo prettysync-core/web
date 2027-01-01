@@ -35,6 +35,9 @@ jobs:
           # "/web" on prettysync-core.github.io, empty on a custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: https://prettysync.cv
+          # Public value, not a secret: it appears in every image URL.
+          # Find it on the Cloudinary dashboard under Product Environment.
+          NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
